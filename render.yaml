@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: lstm-visualization-platform
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npx serve -s build -l 10000
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 18.17.0
+      - key: NPM_VERSION
+        value: 9.6.7
+      - key: CI
+        value: false
+    autoDeploy: true
+    branch: main
+    rootDir: .
